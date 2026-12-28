@@ -3,11 +3,17 @@
         :navigation="true" loop>
         <SwiperSlide v-for="(banner, index) in banners" :key="index">
             <div class="w-full h-screen relative">
-                <img :src="'/assets/home/banners/' + banner.image" class="w-full h-full object-cover" />
+                <img
+                    :src="'/assets/home/banners/' + banner.image"
+                    :alt="banner.title + ' - Helena Spa Ella'"
+                    :loading="index === 0 ? 'eager' : 'lazy'"
+                    :fetchpriority="index === 0 ? 'high' : 'auto'"
+                    class="w-full h-full object-cover"
+                />
                 <div class="absolute top-0 right-0 bottom-0 left-0 h-full text-center text-white">
                     <div class="h-full flex flex-col justify-center items-center">
                         <Title class="max-w-[900px] mb-[40px]" :label="banner.title" :size="'lg'" :align="'center'"
-                            :color="'white'" tag="h1" />
+                            :color="'white'" :tag="index === 0 ? 'h1' : 'h2'" />
                         <p class="max-w-[900px] mb-[40px]">{{ banner.description }}</p>
                         <Button @click="btnClick(banner)":label=" banner.buttonType === 'book'? 'Book Now': banner.buttonType === 'price'? 'View Price List': 'Shop Now'"/>
                     </div>

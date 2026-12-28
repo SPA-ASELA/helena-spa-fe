@@ -34,11 +34,16 @@ import Treatments from '@/components/about-us/treatments.vue';
 import Location from '@/components/about-us/location.vue';
 
 useSeoMeta({
-    title: 'About Helena Spa – Authentic Ayurvedic Wellness in Ella',
-    description: 'Discover Helena Spa, a serene retreat in Ella, Sri Lanka, offering authentic Ayurvedic treatments, professional therapists, and a tranquil ambiance for your well-being.',
+    title: 'About Helena Spa | Authentic Ayurvedic Spa in Ella, Sri Lanka',
+    description: 'Discover Helena Spa, a serene Ayurvedic spa in Ella, Sri Lanka offering traditional massage in Ella, professional therapists, and tranquil wellness care.',
     ogTitle: 'About Helena Spa – Authentic Ayurvedic Wellness in Ella',
-    ogDescription: 'Discover Helena Spa, a serene retreat in Ella, Sri Lanka, offering authentic Ayurvedic treatments, professional therapists, and a tranquil ambiance for your well-being.',
-    ogImage: 'https://helenaspa.lk/assets/logo.png',
+    ogDescription: 'Discover Helena Spa, a serene retreat in Ella, Sri Lanka, offering authentic Ayurvedic treatments.',
+    ogImage: 'https://helenaspa.lk/assets/home/banners/1.webp',
+    ogUrl: 'https://helenaspa.lk/about-us',
+});
+
+useHead({
+    link: [{ rel: 'canonical', href: 'https://helenaspa.lk/about-us' }],
 });
 
 useSchemaOrg([

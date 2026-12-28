@@ -33,7 +33,7 @@
         </div>
         <div class="bg-prim-700">
             <div class="container">
-                <p class="text-center text-white">&copy; 2024 Helena Spa, All Rights Reserved.</p>
+                <p class="text-center text-white">&copy; {{ new Date().getFullYear() }} Helena Spa, All Rights Reserved.</p>
             </div>
         </div>
     </div>

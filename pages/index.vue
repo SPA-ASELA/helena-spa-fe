@@ -6,7 +6,7 @@
             <div class="container grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-5">
                 <div v-for="(item, index) in sec_1" :key="index" class="flex flex-col gap-5 text-center text-prim-950">
                     <div class="w-full relative pt-[65%]">
-                        <NuxtImg :src="'/assets/home/sec_1/' + item.image" :alt="item.title"
+                        <NuxtImg :src="'/assets/home/sec_1/' + item.image" :alt="item.title + ' - Ayurvedic spa Ella'" loading="lazy"
                             class="w-full h-full absolute top-0 left-0 object-cover" />
                     </div>
                     <Title :label="item.title" :size="'md'" :align="'center'" :color="'prim-dark'" :margin-bottom="false" />
@@ -78,7 +78,7 @@
                             <span class="w-8 h-8 flex-shrink-0 rounded-full border-8 border-prim-100 bg-prim-500"></span>
                         </div>
                     </div>
-                    <NuxtImg class="w-[300px] lg:w-[400px]" src="/assets/home/health-benefits.webp" alt="Health Benefits of Spa Treatments" />
+                    <NuxtImg class="w-[300px] lg:w-[400px]" src="/assets/home/health-benefits.webp" alt="Health Benefits of Ayurvedic Spa Treatments in Ella" loading="lazy" />
                     <div class="w-full flex flex-col justify-between items-start gap-5 md:gap-y-20">
                         <div class="ml-20 md:ml-0 flex items-center gap-5">
                             <span class="w-8 h-8 flex-shrink-0 rounded-full border-8 border-prim-100 bg-prim-500"></span>
@@ -118,36 +118,44 @@
                 </div>
             </div>
         </div>
-        <!-- Video Gallery Section -->
-        <div class="py-16 bg-prim-50">
+        <!-- Video Gallery Section (lazy-loaded to avoid eager 54MB initial download) -->
+        <div ref="videoSectionRef" class="py-16 bg-prim-50">
             <div class="container">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
                     <div class="relative w-full rounded-xl overflow-hidden shadow-2xl bg-transparent group hover:scale-[1.02] transition-transform duration-300">
                         <div class="relative w-full" style="aspect-ratio: 9/16; min-height: 400px;">
-                            <video 
-                                autoplay 
-                                muted 
-                                loop 
+                            <video
+                                v-if="loadVideos"
+                                autoplay
+                                muted
+                                loop
                                 playsinline
+                                preload="none"
+                                poster="/assets/home/banners/1.webp"
                                 class="absolute inset-0 w-full h-full object-cover"
                                 @loadedmetadata="adjustVideo($event.target)"
                             >
                                 <source src="/assets/home/videos/v1.mp4" type="video/mp4">
                             </video>
+                            <img v-else src="/assets/home/banners/1.webp" alt="Helena Spa Ayurvedic massage in Ella" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
                         </div>
                     </div>
                     <div class="relative w-full rounded-xl overflow-hidden shadow-2xl bg-transparent group hover:scale-[1.02] transition-transform duration-300">
                         <div class="relative w-full" style="aspect-ratio: 9/16; min-height: 400px;">
-                            <video 
-                                autoplay 
-                                muted 
-                                loop 
+                            <video
+                                v-if="loadVideos"
+                                autoplay
+                                muted
+                                loop
                                 playsinline
+                                preload="none"
+                                poster="/assets/home/banners/2.webp"
                                 class="absolute inset-0 w-full h-full object-cover"
                                 @loadedmetadata="adjustVideo($event.target)"
                             >
                                 <source src="/assets/home/videos/v2.mp4" type="video/mp4">
                             </video>
+                            <img v-else src="/assets/home/banners/2.webp" alt="Relaxing spa treatments at Helena Spa Ella" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
                         </div>
                     </div>
                 </div>
@@ -168,19 +176,50 @@ import Reviews from '@/components/home/reviews.vue';
 import GoogleAd from '@/components/global/GoogleAd.vue';
 
 useSeoMeta({
-    title: 'Helena Spa Ella – Relax, Rejuvenate & Revitalize',
-    description: 'Experience the best Ayurvedic spa treatments at Helena Spa in Ella, Sri Lanka. Enjoy full-body massages, facials, steam baths, and more for ultimate relaxation.',
-    ogTitle: 'Helena Spa Ella – Relax, Rejuvenate & Revitalize',
-    ogDescription: 'Experience the best Ayurvedic spa treatments at Helena Spa in Ella, Sri Lanka. Enjoy full-body massages, facials, steam baths, and more for ultimate relaxation.',
-    ogImage: 'https://helenaspa.lk/assets/logo.png',
+    title: 'Helena Spa Ella | Best Ayurvedic Spa & Massage in Ella, Sri Lanka',
+    description: 'Relax at Helena Spa, a serene Ayurvedic spa in Ella, Sri Lanka. Enjoy traditional massage in Ella, Shirodhara therapy, facials, and herbal steam baths.',
+    ogTitle: 'Helena Spa Ella | Ayurvedic Spa & Massage in Ella, Sri Lanka',
+    ogDescription: 'Relax at Helena Spa, a serene Ayurvedic spa in Ella, Sri Lanka. Enjoy traditional massage in Ella, Shirodhara therapy, facials, and herbal steam baths.',
+    ogImage: 'https://helenaspa.lk/assets/home/banners/1.webp',
+    ogUrl: 'https://helenaspa.lk/',
+});
+
+useHead({
+    link: [{ rel: 'canonical', href: 'https://helenaspa.lk/' }],
 });
 
 useSchemaOrg([
     defineWebPage({
         name: 'Helena Spa Ella',
-        description: 'Experience the best Ayurvedic spa treatments at Helena Spa in Ella, Sri Lanka.',
+        description: 'Ayurvedic spa in Ella, Sri Lanka offering traditional massage in Ella and holistic wellness treatments.',
     })
 ]);
+
+const videoSectionRef = ref(null);
+const loadVideos = ref(false);
+let videoObserver = null;
+
+onMounted(() => {
+    if (!import.meta.client || !videoSectionRef.value) return;
+    if ('IntersectionObserver' in window) {
+        videoObserver = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                    loadVideos.value = true;
+                    videoObserver?.disconnect();
+                }
+            },
+            { rootMargin: '200px' }
+        );
+        videoObserver.observe(videoSectionRef.value);
+    } else {
+        loadVideos.value = true;
+    }
+});
+
+onBeforeUnmount(() => {
+    videoObserver?.disconnect();
+});
 
 const router = useRouter();
 

@@ -55,11 +55,16 @@ import { API_ENDPOINTS } from '@/utils/constants/api';
 import Swal from 'sweetalert2';
 
 useSeoMeta({
-    title: 'Contact Helena Spa – Book Your Wellness Experience Today',
-    description: 'Reach out to Helena Spa in Ella, Sri Lanka. Call us or visit our serene spa to book your Ayurvedic massage, beauty treatments, or wellness therapy.',
+    title: 'Contact Helena Spa | Book a Massage in Ella, Sri Lanka',
+    description: 'Contact Helena Spa to book your Ayurvedic massage in Ella, Sri Lanka. Call +94 77 669 9488 or send us a message today.',
     ogTitle: 'Contact Helena Spa – Book Your Wellness Experience Today',
-    ogDescription: 'Reach out to Helena Spa in Ella, Sri Lanka. Call us or visit our serene spa to book your Ayurvedic massage, beauty treatments, or wellness therapy.',
-    ogImage: 'https://helenaspa.lk/assets/logo.png',
+    ogDescription: 'Reach out to Helena Spa in Ella, Sri Lanka to book your Ayurvedic massage, beauty treatments, or wellness therapy.',
+    ogImage: 'https://helenaspa.lk/assets/home/banners/1.webp',
+    ogUrl: 'https://helenaspa.lk/contact-us',
+});
+
+useHead({
+    link: [{ rel: 'canonical', href: 'https://helenaspa.lk/contact-us' }],
 });
 
 useSchemaOrg([

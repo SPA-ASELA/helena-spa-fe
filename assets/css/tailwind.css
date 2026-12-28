@@ -40,7 +40,29 @@
     }
 
     .nav-size-box {
-        @apply pt-[79px] lg:pt-[103px];
+        @apply pt-[76px] lg:pt-[100px];
+    }
+
+    /* Clean readable sans-serif scope for forms, dashboards, tables, and admin UI */
+    .ui-sans,
+    .ui-sans p,
+    .ui-sans span,
+    .ui-sans label,
+    .ui-sans input,
+    .ui-sans textarea,
+    .ui-sans select,
+    .ui-sans button,
+    .ui-sans a,
+    .ui-sans li,
+    .ui-sans td,
+    .ui-sans th,
+    .ui-sans strong,
+    .ui-sans em,
+    .ui-sans small,
+    .ui-sans code,
+    .ui-sans h3,
+    .ui-sans h4 {
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     
     @keyframes shine {
